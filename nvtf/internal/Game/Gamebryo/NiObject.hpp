@@ -2,6 +2,7 @@
 
 #include "NiRefObject.hpp"
 #include "NiRTTI.hpp"
+#include "NiTPrimitiveArray.hpp"
 
 class bhkBlendCollisionObject;
 class bhkNiCollisionObject;
@@ -23,9 +24,10 @@ class NiTriStrips;
 class NiControllerManager;
 class NiObjectGroup;
 class NiBound;
-class NiViewerStringsArray;
 
 NiSmartPointer(NiObject);
+
+#define CREATE_OBJECT(CLASS, ADDRESS) static CLASS* CreateObject() { return CdeclCall<CLASS*>(ADDRESS); };
 
 class NiObject : public NiRefObject {
 public:
@@ -65,6 +67,36 @@ public:
 	virtual NiObjectGroup*				GetGroup();														// 32 | Used by geometry data
 	virtual void						SetGroup(NiObjectGroup* apGroup);								// 33 | Used by geometry data
 	virtual NiControllerManager*		IsControllerManager() const;									// 34 | Returns this if it's a NiControllerManager, otherwise nullptr
+
+	NIRTTI_ADDRESS(0x11F4418);
+
+	NiObject* Clone();
+	NiObject* CloneObject(NiCloningProcess& arCloneProc);
+
+	template <class T_RTTI>
+	bool IsKindOf() const {
+		return IsKindOf(&T_RTTI::ms_RTTI);
+	}
+
+	template <class T_RTTI>
+	bool IsExactKindOf() const {
+		return IsExactKindOf(&T_RTTI::ms_RTTI);
+	}
+
+	bool IsKindOf(const NiRTTI* const apRTTI) const;
+
+	bool IsExactKindOf(const NiRTTI* const apRTTI) const;
+
+	static bool IsExactKindOf(const NiRTTI* const apRTTI, const NiObject* apObject);
+
+	template <typename T>
+	T* NiDynamicCast() const {
+		return IsKindOf(&T::ms_RTTI) ? (T*)this : nullptr;
+	}
+
+	const char* GetRTTIName() const {
+		return GetRTTI()->GetName();
+	}
 };
 
 ASSERT_SIZE(NiObject, 0x8);

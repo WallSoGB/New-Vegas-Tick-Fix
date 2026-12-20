@@ -7,6 +7,10 @@
 #include "Game\Bethesda\Interface.hpp"
 #include "Game\Bethesda\TESMain.hpp"
 
+#include "shared/SafeWrite/SafeWrite.hpp"
+
+#include <cfloat>
+
 #pragma comment(lib, "winmm.lib")
 
 namespace TickFix {

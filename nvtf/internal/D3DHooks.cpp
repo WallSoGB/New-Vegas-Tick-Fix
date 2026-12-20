@@ -3,6 +3,8 @@
 
 #include "Game/Gamebryo/NiDX9Renderer.hpp"
 
+#include "shared/SafeWrite/SafeWrite.hpp"
+
 #include "external/Sig/Sig.hpp"
 
 #include "d3dx9.h"

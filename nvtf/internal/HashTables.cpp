@@ -1,5 +1,7 @@
 #include "HashTables.hpp"
 
+#include "shared/SafeWrite/SafeWrite.hpp"
+
 namespace HashTables {
 	namespace Setting {
 		bool bResizeHashtables = true;

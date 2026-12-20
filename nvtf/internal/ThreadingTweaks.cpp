@@ -1,6 +1,8 @@
 #include "ThreadingTweaks.hpp"
 #include "GeometryPrecacheQueue.hpp"
 
+#include "shared/SafeWrite/SafeWrite.hpp"
+
 namespace ThreadingTweaks {
 
 	namespace Setting {
@@ -65,7 +67,6 @@ namespace ThreadingTweaks {
 
 	BOOL WINAPI InitializeCriticalSectionHook(LPCRITICAL_SECTION lpCriticalSection) {
 		return InitializeCriticalSectionEx(lpCriticalSection, 2400, RTL_CRITICAL_SECTION_FLAG_NO_DEBUG_INFO);
-		lpCriticalSection->SpinCount &= ~(RTL_CRITICAL_SECTION_ALL_FLAG_BITS) | RTL_CRITICAL_SECTION_FLAG_NO_DEBUG_INFO;
 	}
 
 	void IntrinsicSleepHook(DWORD dwMilliseconds) {
@@ -176,6 +177,9 @@ namespace ThreadingTweaks {
 		Setting::ucReplaceTextureCreationLocks  = GetPrivateProfileInt("ThreadingTweaks", "iReplaceTextureCreationLocks", 1, iniPath);
 		Setting::ucReplaceGeometryPrecacheLocks = GetPrivateProfileInt("ThreadingTweaks", "iReplaceGeometryPrecacheLocks", 1, iniPath);
 
+		GeometryPrecacheQueue::bRespectMainThread	= GetPrivateProfileInt("GeometryPrecache", "bRespectMainThread", 0, iniPath) != 0;
+		GeometryPrecacheQueue::bDelayedPrecache		= GetPrivateProfileInt("GeometryPrecache", "bDelayedPrecache", 0, iniPath) != 0;
+
 		// Legacy support
 		{
 			uint32_t uiTweakRCSafeGuard			  = GetPrivateProfileInt("ThreadingTweaks", "iTweakRCSafeGuard", UINT32_MAX, iniPath);
@@ -187,9 +191,9 @@ namespace ThreadingTweaks {
 				Setting::ucReplaceGeometryPrecacheLocks = uiTweakMiscRendererSafeGuard;
 		}
 
-		Setting::bTweakMiscCriticalSections			= GetPrivateProfileInt("ThreadingTweaks", "bTweakMiscCriticalSections", 0, iniPath);
-		Setting::bAddPauseToSpinLocks				= GetPrivateProfileInt("ThreadingTweaks", "bAddPauseToSpinLocks", 0, iniPath);
-		Setting::bReplaceDeadlockCSWithWaitAndSleep = GetPrivateProfileInt("ThreadingTweaks", "bReplaceDeadlockCSWithWaitAndSleep", 0, iniPath);
+		Setting::bTweakMiscCriticalSections			= GetPrivateProfileInt("ThreadingTweaks", "bTweakMiscCriticalSections", 0, iniPath) != 0;
+		Setting::bAddPauseToSpinLocks				= GetPrivateProfileInt("ThreadingTweaks", "bAddPauseToSpinLocks", 0, iniPath) != 0;
+		Setting::bReplaceDeadlockCSWithWaitAndSleep = GetPrivateProfileInt("ThreadingTweaks", "bReplaceDeadlockCSWithWaitAndSleep", 0, iniPath) != 0;
 	}
 
 	void InitHooks() {

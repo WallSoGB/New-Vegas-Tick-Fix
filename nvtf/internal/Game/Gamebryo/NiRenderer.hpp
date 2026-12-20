@@ -17,15 +17,27 @@ public:
 	NiRenderer();
 	virtual ~NiRenderer();
 
+	virtual void	DoMinimalFlip();
+
+	struct _FrameState {
+		enum State {
+			OUTSIDE_FRAME			= 0,
+			INSIDE_FRAME			= 1,
+			INSIDE_OFFSCREEN_FRAME	= 2,
+			WAITING_FOR_DISPLAY		= 3,
+			INTERNAL_FRAME			= 4,
+		};
+	};
+	using FrameState = _FrameState::State;
+
 	NiPointer<NiAccumulator>		m_spAccum;
 	NiPropertyState*				m_pkCurrProp;
 	NiDynamicEffectState*			m_pkCurrEffects;
-	NiShader*						m_spErrorShader;
+	NiPointer<NiShader>				m_spErrorShader;
 	NiCriticalSection				m_kRendererLock;
 	NiCriticalSection				m_kPrecacheCriticalSection;
 	NiCriticalSection				m_kSourceDataCriticalSection;
-	uint32_t						m_eSavedFrameState;
-	uint32_t						m_eFrameState;
+	FrameState						m_eFrameState;
 	uint32_t						m_uiFrameID;
 	bool							m_bRenderTargetGroupActive;
 	bool							m_bBatchRendering;

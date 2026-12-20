@@ -12,6 +12,8 @@ public:
 
 	static NiDX9Renderer* GetSingleton();
 
+	bool IsHardwareSkinned(const NiGeometry* apGeometry, const NiShader* apShader) const;
+
 	static bool IsD3D9Create();
 };
 

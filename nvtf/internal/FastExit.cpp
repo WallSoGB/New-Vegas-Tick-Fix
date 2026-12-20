@@ -1,5 +1,7 @@
 #include "FastExit.hpp"
-#include "Game\Bethesda\StartMenu.hpp"
+#include "Game/Bethesda/StartMenu.hpp"
+
+#include "shared/SafeWrite/SafeWrite.hpp"
 
 namespace FastExit {
 	void FastExitHook() {

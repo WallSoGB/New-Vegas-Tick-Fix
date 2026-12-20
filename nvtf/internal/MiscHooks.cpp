@@ -2,6 +2,8 @@
 #include "internal/Game/Bethesda/MemoryLevelManager.hpp"
 #include "internal/Common/CommonUtils.hpp"
 
+#include "shared/SafeWrite/SafeWrite.hpp"
+
 namespace MiscHooks
 {
 	static bool __cdecl PurgeCellBuffers();

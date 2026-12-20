@@ -4,6 +4,11 @@ NiDX9Renderer* NiDX9Renderer::GetSingleton() {
 	return *reinterpret_cast<NiDX9Renderer**>(0x11F4748);
 }
 
+// GAME - 0xE72C20
+bool NiDX9Renderer::IsHardwareSkinned(const NiGeometry* apGeometry, const NiShader* apShader) const {
+	return ThisCall<bool>(0xE72C20, this, apGeometry, apShader);
+}
+
 // GAME - 0xE69410
 bool NiDX9Renderer::IsD3D9Create() {
 	return CdeclCall<bool>(0xE69410);

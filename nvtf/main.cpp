@@ -9,6 +9,8 @@
 #include <internal/MiscHooks.hpp>
 #include <internal/Common/CommonUtils.hpp>
 
+#include <shared/Utils/DebugLog.hpp>
+
 #include <shared/BSMemory/BSMemory.hpp>
 BS_ALLOCATORS
 

@@ -2,19 +2,19 @@
 
 class alignas(128) NiCriticalSection {
 public:
-	NiCriticalSection();
-	~NiCriticalSection();
+	NiCriticalSection() noexcept;
+	~NiCriticalSection() noexcept;
 
 	CRITICAL_SECTION	m_kCriticalSection;
 
-	void Lock();
-	bool TryLock();
-	void Unlock();
+	void Lock() noexcept;
+	[[nodiscard]] bool TryLock() noexcept;
+	void Unlock() noexcept;
 
 	// STL compatibility
-	inline void lock() noexcept		{ Lock(); };
-	inline void try_lock() noexcept { TryLock(); };
-	inline void unlock() noexcept	{ Unlock(); };
+	inline void lock() noexcept	{ Lock(); };
+	[[nodiscard]] inline bool try_lock() noexcept { return TryLock(); };
+	inline void unlock() noexcept { Unlock(); };
 };
 
 ASSERT_SIZE(NiCriticalSection, 0x80);
