@@ -77,7 +77,7 @@ bool GeometryPrecacheQueue::PrecacheGeometry_MT(NiGeometry* apGeometry, uint32_t
 
 	bool bForceImmediate = _bittestandreset(&reinterpret_cast<LONG&>(auiBonesPerPartition), IMMEDIATE_FLAG_BIT);
 	if (bRespectMainThread && !bForceImmediate)
-		bForceImmediate = TESMain::GetSingleton()->uiMainThreadID = GetCurrentThreadId();
+		bForceImmediate = TESMain::GetSingleton()->uiMainThreadID == GetCurrentThreadId();
 
 	if (bForceImmediate) [[unlikely]] {
 		DEBUG_MSG("[ %08X ] Forcibly pre-caching geometry \"%s\" with data %p on current thread", GetCurrentThreadId(), apGeometry->GetName().c_str(), apGeometry->GetModelData());
